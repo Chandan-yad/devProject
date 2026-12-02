@@ -14,4 +14,11 @@ app.get('/health', (req, res) => {
   res.status(200).json({ status: 'ok' });
 });
 
+// Third route: Return application version
+app.get('/version', (req, res) => {
+  res.json({
+    version: process.env.APP_VERSION || 'dev'
+  });
+});
+
 module.exports = app;

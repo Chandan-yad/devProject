@@ -24,4 +24,11 @@ describe('app routes', () => {
     expect(res.statusCode).toBe(404);
   });
 
+  test('GET /version returns application version', async () => {
+  const res = await request(app).get('/version');
+
+  expect(res.statusCode).toBe(200);
+  expect(res.body.version).toBeDefined();
+});
+
 });
